@@ -132,11 +132,10 @@ class statsbestmanufacturers extends ModuleGrid
     {
         $this->_totalCount = $this->getTotalCount();
 
-        $this->query = 'SELECT m.name, SUM(od.product_quantity) as quantity, ROUND(SUM(od.product_quantity * od.unit_price_tax_excl) / c.conversion_rate, 2) as sales
+        $this->query = 'SELECT m.name, SUM(od.product_quantity) as quantity, ROUND(SUM(od.product_quantity * od.unit_price_tax_excl / o.conversion_rate), 2) as sales
 				FROM ' . _DB_PREFIX_ . 'order_detail od
 				LEFT JOIN ' . _DB_PREFIX_ . 'product p ON (p.id_product = od.product_id)
 				LEFT JOIN ' . _DB_PREFIX_ . 'orders o ON (o.id_order = od.id_order)
-				LEFT JOIN ' . _DB_PREFIX_ . 'currency c ON (c.id_currency = o.id_currency)
 				LEFT JOIN ' . _DB_PREFIX_ . 'manufacturer m ON (m.id_manufacturer = p.id_manufacturer)
 				WHERE o.invoice_date BETWEEN ' . $this->getDate() . '
 					' . Shop::addSqlRestriction(Shop::SHARE_ORDER, 'o') . '
